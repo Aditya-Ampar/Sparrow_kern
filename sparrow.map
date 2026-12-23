@@ -1,0 +1,84 @@
+
+Merging object attributes
+
+
+There are no discarded input sections
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+                0x0000000080200000                . = 0x80200000
+
+.text           0x0000000080200000      0x2be
+ *(.text .text.*)
+ .text          0x0000000080200000       0x12 entry.o
+                0x0000000080200000                _start
+ .text          0x0000000080200012       0x34 main.o
+                0x0000000080200012                kernel_main
+ .text          0x0000000080200046      0x216 uart.o
+                0x0000000080200046                uart_putc
+                0x0000000080200094                uart_puts
+                0x00000000802000d2                uart_puthex
+                0x000000008020019c                uart_putdec
+ .text          0x000000008020025c       0x62 panic.o
+                0x000000008020025c                panic_at
+
+.rodata         0x00000000802002c0       0x73
+ *(.rodata .rodata.*)
+ .rodata        0x00000000802002c0       0x41 main.o
+ *fill*         0x0000000080200301        0x7 
+ .rodata        0x0000000080200308       0x10 uart.o
+ .rodata        0x0000000080200318       0x1b panic.o
+
+.data           0x0000000080200333        0x0
+ *(.data .data.*)
+ .data          0x0000000080200333        0x0 entry.o
+ .data          0x0000000080200333        0x0 main.o
+ .data          0x0000000080200333        0x0 uart.o
+ .data          0x0000000080200333        0x0 panic.o
+                0x0000000080200340                . = ALIGN (0x10)
+
+.bss            0x0000000080200340     0x4000
+ *(.bss .bss.*)
+ .bss           0x0000000080200340     0x4000 entry.o
+ .bss           0x0000000080204340        0x0 main.o
+ .bss           0x0000000080204340        0x0 uart.o
+ .bss           0x0000000080204340        0x0 panic.o
+ *(COMMON)
+LOAD entry.o
+LOAD main.o
+LOAD uart.o
+LOAD panic.o
+OUTPUT(sparrow.elf elf64-littleriscv)
+
+.riscv.attributes
+                0x0000000000000000       0x52
+ .riscv.attributes
+                0x0000000000000000       0x50 entry.o
+ .riscv.attributes
+                0x0000000000000050       0x4e main.o
+ .riscv.attributes
+                0x000000000000009e       0x4e uart.o
+ .riscv.attributes
+                0x00000000000000ec       0x52 panic.o
+
+.comment        0x0000000000000000       0x26
+ .comment       0x0000000000000000       0x26 main.o
+                                         0x27 (size before relaxing)
+ .comment       0x0000000000000026        0x0 uart.o
+                                         0x27 (size before relaxing)
+ .comment       0x0000000000000026        0x0 panic.o
+                                         0x27 (size before relaxing)
+
+.note.GNU-stack
+                0x0000000000000000        0x0
+ .note.GNU-stack
+                0x0000000000000000        0x0 main.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 uart.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 panic.o
