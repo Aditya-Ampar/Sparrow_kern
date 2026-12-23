@@ -11,6 +11,8 @@ boot_stack_top:
 .section .text
 _start:
   la sp, boot_stack_top
+  la t0, trap_entry
+  csrw stvec, t0
 
 call kernel_main
 

@@ -17,5 +17,6 @@ exec "$QEMU" \
     -smp 1 \
     -nographic \
     -bios "$BIOS" \
-    -kernel "$KERNEL"
+    -kernel "$KERNEL" \
+    -S -gdb tcp::1234
 

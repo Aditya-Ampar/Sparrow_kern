@@ -3,7 +3,7 @@
 
 void kernel_main(void){
   
-  panic("HELLO IM UNDER THE WATER!!");
+  asm volatile(".2byte 0x0000");
   uart_puts("NORMAL EXECUTION");
 
 
