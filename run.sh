@@ -18,5 +18,4 @@ exec "$QEMU" \
     -nographic \
     -bios "$BIOS" \
     -kernel "$KERNEL" \
-    -S -gdb tcp::1234
 

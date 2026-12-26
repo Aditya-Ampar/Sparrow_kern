@@ -13,52 +13,52 @@ Linker script and memory map
 
                 0x0000000080200000                . = 0x80200000
 
-.text           0x0000000080200000      0x3ce
+.text           0x0000000080200000      0x3e6
  *(.text .text.*)
  .text          0x0000000080200000       0x1e entry.o
                 0x0000000080200000                _start
- .text          0x000000008020001e       0x20 main.o
+ .text          0x000000008020001e       0x38 main.o
                 0x000000008020001e                kernel_main
- .text          0x000000008020003e      0x216 uart.o
-                0x000000008020003e                uart_putc
-                0x000000008020008c                uart_puts
-                0x00000000802000ca                uart_puthex
-                0x0000000080200194                uart_putdec
- .text          0x0000000080200254       0x62 panic.o
-                0x0000000080200254                panic_at
- *fill*         0x00000000802002b6        0x2 
- .text          0x00000000802002b8       0x66 trap.o
-                0x00000000802002b8                trap_entry
- .text          0x000000008020031e       0xb0 trap_handler.o
-                0x000000008020031e                trap_handler
+ .text          0x0000000080200056      0x216 uart.o
+                0x0000000080200056                uart_putc
+                0x00000000802000a4                uart_puts
+                0x00000000802000e2                uart_puthex
+                0x00000000802001ac                uart_putdec
+ .text          0x000000008020026c       0x62 panic.o
+                0x000000008020026c                panic_at
+ *fill*         0x00000000802002ce        0x2 
+ .text          0x00000000802002d0       0x66 trap.o
+                0x00000000802002d0                trap_entry
+ .text          0x0000000080200336       0xb0 trap_handler.o
+                0x0000000080200336                trap_handler
 
-.rodata         0x00000000802003d0       0x90
+.rodata         0x00000000802003e8       0x90
  *(.rodata .rodata.*)
- .rodata        0x00000000802003d0       0x11 main.o
- *fill*         0x00000000802003e1        0x7 
- .rodata        0x00000000802003e8       0x10 uart.o
- .rodata        0x00000000802003f8       0x1b panic.o
- *fill*         0x0000000080200413        0x5 
- .rodata        0x0000000080200418       0x48 trap_handler.o
+ .rodata        0x00000000802003e8       0x11 main.o
+ *fill*         0x00000000802003f9        0x7 
+ .rodata        0x0000000080200400       0x10 uart.o
+ .rodata        0x0000000080200410       0x1b panic.o
+ *fill*         0x000000008020042b        0x5 
+ .rodata        0x0000000080200430       0x48 trap_handler.o
 
-.data           0x0000000080200460        0x0
+.data           0x0000000080200478        0x0
  *(.data .data.*)
- .data          0x0000000080200460        0x0 entry.o
- .data          0x0000000080200460        0x0 main.o
- .data          0x0000000080200460        0x0 uart.o
- .data          0x0000000080200460        0x0 panic.o
- .data          0x0000000080200460        0x0 trap.o
- .data          0x0000000080200460        0x0 trap_handler.o
-                0x0000000080200460                . = ALIGN (0x10)
+ .data          0x0000000080200478        0x0 entry.o
+ .data          0x0000000080200478        0x0 main.o
+ .data          0x0000000080200478        0x0 uart.o
+ .data          0x0000000080200478        0x0 panic.o
+ .data          0x0000000080200478        0x0 trap.o
+ .data          0x0000000080200478        0x0 trap_handler.o
+                0x0000000080200480                . = ALIGN (0x10)
 
-.bss            0x0000000080200460     0x4000
+.bss            0x0000000080200480     0x4000
  *(.bss .bss.*)
- .bss           0x0000000080200460     0x4000 entry.o
- .bss           0x0000000080204460        0x0 main.o
- .bss           0x0000000080204460        0x0 uart.o
- .bss           0x0000000080204460        0x0 panic.o
- .bss           0x0000000080204460        0x0 trap.o
- .bss           0x0000000080204460        0x0 trap_handler.o
+ .bss           0x0000000080200480     0x4000 entry.o
+ .bss           0x0000000080204480        0x0 main.o
+ .bss           0x0000000080204480        0x0 uart.o
+ .bss           0x0000000080204480        0x0 panic.o
+ .bss           0x0000000080204480        0x0 trap.o
+ .bss           0x0000000080204480        0x0 trap_handler.o
  *(COMMON)
 LOAD entry.o
 LOAD main.o
@@ -104,17 +104,17 @@ OUTPUT(sparrow.elf elf64-littleriscv)
  .note.GNU-stack
                 0x0000000000000000        0x0 trap_handler.o
 
-.debug_info     0x0000000000000000      0x526
- .debug_info    0x0000000000000000       0xaa main.o
- .debug_info    0x00000000000000aa      0x1fb uart.o
- .debug_info    0x00000000000002a5       0xfc panic.o
- .debug_info    0x00000000000003a1      0x185 trap_handler.o
+.debug_info     0x0000000000000000      0x56a
+ .debug_info    0x0000000000000000       0xee main.o
+ .debug_info    0x00000000000000ee      0x1fb uart.o
+ .debug_info    0x00000000000002e9       0xfc panic.o
+ .debug_info    0x00000000000003e5      0x185 trap_handler.o
 
-.debug_abbrev   0x0000000000000000      0x2f4
- .debug_abbrev  0x0000000000000000       0x75 main.o
- .debug_abbrev  0x0000000000000075       0xf4 uart.o
- .debug_abbrev  0x0000000000000169       0x99 panic.o
- .debug_abbrev  0x0000000000000202       0xf2 trap_handler.o
+.debug_abbrev   0x0000000000000000      0x321
+ .debug_abbrev  0x0000000000000000       0xa2 main.o
+ .debug_abbrev  0x00000000000000a2       0xf4 uart.o
+ .debug_abbrev  0x0000000000000196       0x99 panic.o
+ .debug_abbrev  0x000000000000022f       0xf2 trap_handler.o
 
 .debug_aranges  0x0000000000000000       0xc0
  .debug_aranges
@@ -126,27 +126,27 @@ OUTPUT(sparrow.elf elf64-littleriscv)
  .debug_aranges
                 0x0000000000000090       0x30 trap_handler.o
 
-.debug_line     0x0000000000000000      0x3fd
- .debug_line    0x0000000000000000       0x73 main.o
- .debug_line    0x0000000000000073      0x221 uart.o
- .debug_line    0x0000000000000294       0x9a panic.o
- .debug_line    0x000000000000032e       0xcf trap_handler.o
+.debug_line     0x0000000000000000      0x416
+ .debug_line    0x0000000000000000       0x8c main.o
+ .debug_line    0x000000000000008c      0x221 uart.o
+ .debug_line    0x00000000000002ad       0x9a panic.o
+ .debug_line    0x0000000000000347       0xcf trap_handler.o
 
-.debug_str      0x0000000000000000      0x1a2
- .debug_str     0x0000000000000000      0x1a2 main.o
-                                        0x113 (size before relaxing)
- .debug_str     0x00000000000001a2        0x0 uart.o
+.debug_str      0x0000000000000000      0x1ae
+ .debug_str     0x0000000000000000      0x1ae main.o
+                                        0x13a (size before relaxing)
+ .debug_str     0x00000000000001ae        0x0 uart.o
                                         0x14d (size before relaxing)
- .debug_str     0x00000000000001a2        0x0 panic.o
+ .debug_str     0x00000000000001ae        0x0 panic.o
                                         0x141 (size before relaxing)
- .debug_str     0x00000000000001a2        0x0 trap_handler.o
+ .debug_str     0x00000000000001ae        0x0 trap_handler.o
                                         0x184 (size before relaxing)
 
 .debug_line_str
                 0x0000000000000000       0xa1
  .debug_line_str
                 0x0000000000000000       0xa1 main.o
-                                         0x6e (size before relaxing)
+                                         0xa3 (size before relaxing)
  .debug_line_str
                 0x00000000000000a1        0x0 uart.o
                                          0x94 (size before relaxing)
